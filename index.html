@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub - Браузерні ігри</title>
+    <style>
+        /* Глобальні стилі */
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5649c0;
+            --secondary: #fd79a8;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+            --gray: #dfe6e9;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #e17055;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e84393;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.9rem;
+        }
+        
+        /* Модальні вікна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Шапка сайту */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Герой секція */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Секція функцій */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #636e72;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Секція ігор */
+        .games {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .games-filter {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: white;
+            border: 1px solid var(--gray);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .game-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .game-image {
+            height: 180px;
+            background-color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #636e72;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .game-info {
+            padding: 20px;
+        }
+        
+        .game-info h3 {
+            margin-bottom: 10px;
+        }
+        
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #636e72;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .game-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Сторінка гри */
+        .game-page {
+            padding: 40px 0;
+        }
+        
+        .game-header {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .game-preview {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .game-preview-image {
+            height: 300px;
+            background-color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .game-details {
+            padding: 20px;
+        }
+        
+        .game-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .game-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .game-description {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .game-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .rating-widget, .comments-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .rating-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .rating-btn {
+            padding: 8px 15px;
+            border: 1px solid var(--gray);
+            background: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .rating-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .comment-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--gray);
+            border-radius: 5px;
+            margin-bottom: 10px;
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .comments-list {
+            margin-top: 20px;
+        }
+        
+        .comment {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .comment:last-child {
+            border-bottom: none;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+        }
+        
+        .comment-date {
+            color: #636e72;
+            font-size: 0.9rem;
+        }
+        
+        /* Секція для розробників */
+        .developers {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--dark), #1a1a1a);
+            color: white;
+        }
+        
+        .dev-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .dev-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .dev-text p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .dev-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .dev-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .step-number {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Форма подання гри */
+        .submit-form {
+            background-color: white;
+            padding: 80px 0;
+        }
+        
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--light);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Футер */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Адаптивність */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .dev-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .game-header, .game-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайту -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Game<span>Hub</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Головна</a></li>
+                    <li><a href="#games">Ігри</a></li>
+                    <li><a href="#developers">Для розробників</a></li>
+                    <li><a href="#submit">Подання гри</a></li>
+                </ul>
+                <div id="auth-buttons" class="auth-buttons">
+                    <!-- Буде заповнено JavaScript -->
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Модальні вікна для реєстрації та входу -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Вхід в обліковий запис</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Увійти</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px;">Ще не маєте акаунту? <a href="#" id="show-register">Зареєструватися</a></p>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Реєстрація нового акаунту</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Ім'я</label>
+                    <input type="text" id="register-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Пароль</label>
+                    <input type="password" id="register-password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Підтвердження пароля</label>
+                    <input type="password" id="register-confirm" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Зареєструватися</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px;">Вже маєте акаунт? <a href="#" id="show-login">Увійти</a></p>
+        </div>
+    </div>
+
+    <!-- Головна сторінка -->
+    <div id="home-page">
+        <!-- Герой секція -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Відкрийте для себе світ браузерних ігор</h1>
+                <p>GameHub - це платформа, де розробники публікують свої ігри, а гравці можуть насолоджуватися ними без завантажень та встановлень.</p>
+                <a href="#games" class="btn btn-secondary">Перейти до ігор</a>
+            </div>
+        </section>
+
+        <!-- Секція функцій -->
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Чому обирають GameHub?</h2>
+                    <p>Наша платформа пропонує унікальні можливості як для гравців, так і для розробників ігор</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎮</div>
+                        <h3>Безкоштовні ігри</h3>
+                        <p>Грайте в сотні якісних ігор абсолютно безкоштовно. Ніяких прихованих платежів чи підписок.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Миттєвий запуск</h3>
+                        <p>Грайте одразу в браузері без завантажень. Просто клацніть та починайте грати!</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍💻</div>
+                        <h3>Для розробників</h3>
+                        <p>Публікуйте свої ігри та отримуйте відгуки від спільноти. Ми допоможемо вам знайти аудиторію.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секція ігор -->
+        <section class="games" id="games">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Популярні ігри</h2>
+                    <p>Відкрийте для себе найкращі браузерні ігри на нашій платформі</p>
+                </div>
+                <div class="games-filter">
+                    <button class="filter-btn active" data-category="all">Всі</button>
+                    <button class="filter-btn" data-category="arcade">Аркади</button>
+                    <button class="filter-btn" data-category="puzzle">Головоломки</button>
+                    <button class="filter-btn" data-category="strategy">Стратегії</button>
+                    <button class="filter-btn" data-category="action">Екшен</button>
+                </div>
+                <div class="games-grid" id="games-container">
+                    <!-- Ігри будуть додані через JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Секція для розробників -->
+        <section class="developers" id="developers">
+            <div class="container">
+                <div class="dev-content">
+                    <div class="dev-text">
+                        <h2>Ви розробник ігор?</h2>
+                        <p>Приєднуйтесь до нашої платформи та покажіть свій проект тисячам гравців. Ми надаємо всі необхідні інструменти для успішного запуску вашої гри.</p>
+                        <a href="#submit" class="btn btn-secondary">Подати гру</a>
+                    </div>
+                    <div class="dev-steps">
+                        <div class="dev-step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h3>Зареєструйтеся</h3>
+                                <p>Створіть обліковий запис розробника</p>
+                            </div>
+                        </div>
+                        <div class="dev-step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h3>Завантажте гру</h3>
+                                <p>Додайте свою гру через просту форму</p>
+                            </div>
+                        </div>
+                        <div class="dev-step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h3>Отримайте відгуки</h3>
+                                <p>Слідкуйте за реакцією гравців та вдосконалюйте свою гру</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Форма подання гри -->
+        <section class="submit-form" id="submit">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Подання гри</h2>
+                    <p>Заповніть форму нижче, щоб додати свою гру на нашу платформу</p>
+                </div>
+                <div class="form-container">
+                    <form id="game-submission-form">
+                        <div class="form-group">
+                            <label for="game-title">Назва гри</label>
+                            <input type="text" id="game-title" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="game-description">Опис гри</label>
+                            <textarea id="game-description" class="form-control" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="game-category">Категорія</label>
+                            <select id="game-category" class="form-control" required>
+                                <option value="">Оберіть категорію</option>
+                                <option value="arcade">Аркада</option>
+                                <option value="puzzle">Головоломка</option>
+                                <option value="strategy">Стратегія</option>
+                                <option value="action">Екшен</option>
+                                <option value="adventure">Пригоди</option>
+                                <option value="sports">Спорт</option>
+                                <option value="other">Інше</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="game-url">URL гри</label>
+                            <input type="url" id="game-url" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="developer-name">Ім'я розробника</label>
+                            <input type="text" id="developer-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="developer-email">Email розробника</label>
+                            <input type="email" id="developer-email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="game-image">Зображення гри (URL)</label>
+                            <input type="url" id="game-image" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Відправити на розгляд</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Сторінка гри -->
+    <div id="game-page" style="display: none;">
+        <section class="game-page">
+            <div class="container">
+                <div class="game-header">
+                    <div class="game-preview">
+                        <div class="game-preview-image" id="game-preview-image"></div>
+                    </div>
+                    <div class="game-details">
+                        <h1 id="game-page-title">Назва гри</h1>
+                        <div class="game-meta">
+                            <span id="game-page-category">Категорія</span>
+                            <div class="game-rating">
+                                <span id="game-page-rating">★ 0.0</span>
+                                <span>(<span id="game-page-votes">0</span> голосів)</span>
+                            </div>
+                        </div>
+                        <p id="game-page-description">Опис гри...</p>
+                        <div class="game-actions">
+                            <button id="play-game-btn" class="btn btn-primary">Грати</button>
+                            <button id="back-to-games" class="btn btn-outline">Назад до ігор</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-content">
+                    <div class="game-description">
+                        <h2>Про гру</h2>
+                        <p id="game-full-description">Повний опис гри...</p>
+                    </div>
+                    
+                    <div class="game-sidebar">
+                        <div class="rating-widget">
+                            <h3>Оцінити гру</h3>
+                            <p>Ваша оцінка:</p>
+                            <div class="rating-buttons">
+                                <button class="rating-btn" data-rating="1">👍</button>
+                                <button class="rating-btn" data-rating="-1">👎</button>
+                            </div>
+                            <p id="rating-message">Будь ласка, увійдіть, щоб оцінити гру</p>
+                        </div>
+                        
+                        <div class="comments-section">
+                            <h3>Коментарі (<span id="comments-count">0</span>)</h3>
+                            <div class="comment-form">
+                                <textarea id="comment-text" placeholder="Залишити коментар..."></textarea>
+                                <button id="submit-comment" class="btn btn-primary btn-small">Додати коментар</button>
+                            </div>
+                            <div class="comments-list" id="comments-list">
+                                <!-- Коментарі будуть додані через JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GameHub</h3>
+                    <p>Платформа для браузерних ігор, де розробники можуть публікувати свої проекти, а гравці - насолоджуватися ними.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">t</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">ig</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Навігація</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Головна</a></li>
+                        <li><a href="#games">Ігри</a></li>
+                        <li><a href="#developers">Для розробників</a></li>
+                        <li><a href="#submit">Подання гри</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Категорії ігор</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Аркади</a></li>
+                        <li><a href="#">Головоломки</a></li>
+                        <li><a href="#">Стратегії</a></li>
+                        <li><a href="#">Екшен</a></li>
+                        <li><a href="#">Пригоди</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакти</h3>
+                    <ul class="footer-links">
+                        <li>Email: info@gamehub.com</li>
+                        <li>Телефон: +380 12 345 6789</li>
+                        <li>Адреса: вул. Ігрова, 7, Київ, Україна</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 GameHub. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Модель даних
+        let users = JSON.parse(localStorage.getItem('gamehub_users')) || [];
+        let games = JSON.parse(localStorage.getItem('gamehub_games')) || [];
+        let ratings = JSON.parse(localStorage.getItem('gamehub_ratings')) || [];
+        let comments = JSON.parse(localStorage.getItem('gamehub_comments')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('gamehub_currentUser')) || null;
+        let currentGame = null;
+
+        // Ініціалізація даних, якщо вони пусті
+        if (games.length === 0) {
+            games = [
+                {
+                    id: 1,
+                    title: "Космічні пригоди",
+                    description: "Захоплююча космічна аркада з красивою графікою та цікавим геймплеєм.",
+                    fullDescription: "Космічні пригоди - це захоплююча аркада, де ви керуєте космічним кораблем, уникаючи астероїдів та знищуючи ворогів. Гра має кілька рівнів складності та систему оновлення корабля.",
+                    category: "arcade",
+                    image: "https://via.placeholder.com/400x300/6c5ce7/ffffff?text=Space+Adventures",
+                    url: "https://example.com/game1",
+                    developer: "Cosmic Games",
+                    rating: 4.7,
+                    votes: 24
+                },
+                {
+                    id: 2,
+                    title: "Загадковий лабіринт",
+                    description: "Знайдіть вихід з таємничого лабіринту, розгадуючи складні головоломки.",
+                    fullDescription: "Загадковий лабіринт - це гра-головоломка, де ви повинні знайти вихід з складного лабіринту, розгадуючи загадки та уникаючи пасток. Кожен рівень стає все складнішим!",
+                    category: "puzzle",
+                    image: "https://via.placeholder.com/400x300/00b894/ffffff?text=Mysterious+Maze",
+                    url: "https://example.com/game2",
+                    developer: "Puzzle Masters",
+                    rating: 4.9,
+                    votes: 31
+                },
+                {
+                    id: 3,
+                    title: "Епічна битва",
+                    description: "Побудуйте могутню армію та ведіть її до перемоги в епічних битвах.",
+                    fullDescription: "Епічна битва - це стратегічна гра, де ви будуєте свою армію, досліджуєте технології та ведете війська до перемоги. Грайте проти ШІ або інших гравців.",
+                    category: "strategy",
+                    image: "https://via.placeholder.com/400x300/fdcb6e/ffffff?text=Epic+Battle",
+                    url: "https://example.com/game3",
+                    developer: "Strategy Labs",
+                    rating: 4.5,
+                    votes: 18
+                },
+                {
+                    id: 4,
+                    title: "Гонка на виживання",
+                    description: "Швидкісні гонки з перешкодами та захоплюючими трюками.",
+                    fullDescription: "Гонка на виживання - це екшн-гра з елементами гонок, де ви повинні вижити в небезпечних умовах, уникаючи перешкод та виконуючи трюки. Збирайте бонуси та покращуйте свій автомобіль.",
+                    category: "action",
+                    image: "https://via.placeholder.com/400x300/e17055/ffffff?text=Survival+Race",
+                    url: "https://example.com/game4",
+                    developer: "Action Games Studio",
+                    rating: 4.8,
+                    votes: 29
+                }
+            ];
+            localStorage.setItem('gamehub_games', JSON.stringify(games));
+        }
+
+        // DOM елементи
+        const authButtons = document.getElementById('auth-buttons');
+        const loginModal = document.getElementById('login-modal');
+        const registerModal = document.getElementById('register-modal');
+        const homePage = document.getElementById('home-page');
+        const gamePage = document.getElementById('game-page');
+        const gamesContainer = document.getElementById('games-container');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const gameSubmissionForm = document.getElementById('game-submission-form');
+        const backToGamesBtn = document.getElementById('back-to-games');
+        const playGameBtn = document.getElementById('play-game-btn');
+        const ratingButtons = document.querySelectorAll('.rating-btn');
+        const commentForm = document.getElementById('submit-comment');
+        const commentText = document.getElementById('comment-text');
+
+        // Функції для роботи з UI
+        function updateAuthUI() {
+            if (currentUser) {
+                authButtons.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-avatar">${currentUser.name.charAt(0).toUpperCase()}</div>
+                        <span>${currentUser.name}</span>
+                    </div>
+                    <button id="logout-btn" class="btn btn-outline">Вийти</button>
+                `;
+                document.getElementById('logout-btn').addEventListener('click', logout);
+            } else {
+                authButtons.innerHTML = `
+                    <a href="#" id="login-btn" class="btn btn-outline">Увійти</a>
+                    <a href="#" id="register-btn" class="btn btn-primary">Реєстрація</a>
+                `;
+                document.getElementById('login-btn').addEventListener('click', () => showModal(loginModal));
+                document.getElementById('register-btn').addEventListener('click', () => showModal(registerModal));
+            }
+        }
+
+        function showModal(modal) {
+            modal.style.display = 'flex';
+        }
+
+        function hideModal(modal) {
+            modal.style.display = 'none';
+        }
+
+        function renderGames(category = 'all') {
+            gamesContainer.innerHTML = '';
+            
+            const filteredGames = category === 'all' 
+                ? games 
+                : games.filter(game => game.category === category);
+            
+            filteredGames.forEach(game => {
+                const gameCard = document.createElement('div');
+                gameCard.className = 'game-card';
+                gameCard.innerHTML = `
+                    <div class="game-image" style="background-image: url('${game.image}')"></div>
+                    <div class="game-info">
+                        <h3>${game.title}</h3>
+                        <div class="game-meta">
+                            <span>${getCategoryName(game.category)}</span>
+                            <span>★ ${game.rating}</span>
+                        </div>
+                        <p>${game.description}</p>
+                        <button class="btn btn-primary view-game-btn" data-id="${game.id}" style="margin-top: 15px; display: inline-block;">Детальніше</button>
+                    </div>
+                `;
+                gamesContainer.appendChild(gameCard);
+            });
+            
+            // Додаємо обробники подій для кнопок перегляду гри
+            document.querySelectorAll('.view-game-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const gameId = parseInt(e.target.getAttribute('data-id'));
+                    showGamePage(gameId);
+                });
+            });
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                'arcade': 'Аркада',
+                'puzzle': 'Головоломка',
+                'strategy': 'Стратегія',
+                'action': 'Екшен',
+                'adventure': 'Пригоди',
+                'sports': 'Спорт',
+                'other': 'Інше'
+            };
+            return categories[category] || 'Інше';
+        }
+
+        function showGamePage(gameId) {
+            currentGame = games.find(game => game.id === gameId);
+            
+            if (!currentGame) return;
+            
+            // Оновлюємо дані на сторінці гри
+            document.getElementById('game-page-title').textContent = currentGame.title;
+            document.getElementById('game-page-category').textContent = getCategoryName(currentGame.category);
+            document.getElementById('game-page-rating').textContent = `★ ${currentGame.rating}`;
+            document.getElementById('game-page-votes').textContent = currentGame.votes;
+            document.getElementById('game-page-description').textContent = currentGame.description;
+            document.getElementById('game-full-description').textContent = currentGame.fullDescription;
+            document.getElementById('game-preview-image').style.backgroundImage = `url('${currentGame.image}')`;
+            
+            // Оновлюємо рейтинг та коментарі
+            updateRatingUI();
+            updateCommentsUI();
+            
+            // Перемикаємо видимість сторінок
+            homePage.style.display = 'none';
+            gamePage.style.display = 'block';
+            
+            // Прокручуємо до верху
+            window.scrollTo(0, 0);
+        }
+
+        function updateRatingUI() {
+            if (!currentGame) return;
+            
+            const ratingMessage = document.getElementById('rating-message');
+            const userRating = ratings.find(r => r.gameId === currentGame.id && r.userId === (currentUser ? currentUser.id : null));
+            
+            // Скидаємо активний стан кнопок
+            ratingButtons.forEach(btn => btn.classList.remove('active'));
+            
+            if (currentUser) {
+                if (userRating) {
+                    // Показуємо поточну оцінку користувача
+                    const btn = document.querySelector(`.rating-btn[data-rating="${userRating.rating}"]`);
+                    if (btn) btn.classList.add('active');
+                    ratingMessage.textContent = `Ваша оцінка: ${userRating.rating === 1 ? '👍' : '👎'}`;
+                } else {
+                    ratingMessage.textContent = 'Оберіть вашу оцінку';
+                }
+            } else {
+                ratingMessage.textContent = 'Будь ласка, увійдіть, щоб оцінити гру';
+            }
+        }
+
+        function updateCommentsUI() {
+            if (!currentGame) return;
+            
+            const gameComments = comments.filter(c => c.gameId === currentGame.id);
+            const commentsList = document.getElementById('comments-list');
+            const commentsCount = document.getElementById('comments-count');
+            
+            commentsCount.textContent = gameComments.length;
+            commentsList.innerHTML = '';
+            
+            if (gameComments.length === 0) {
+                commentsList.innerHTML = '<p>Ще немає коментарів. Будьте першим!</p>';
+                return;
+            }
+            
+            gameComments.forEach(comment => {
+                const user = users.find(u => u.id === comment.userId);
+                if (!user) return;
+                
+                const commentElement = document.createElement('div');
+                commentElement.className = 'comment';
+                commentElement.innerHTML = `
+                    <div class="comment-header">
+                        <span class="comment-author">${user.name}</span>
+                        <span class="comment-date">${new Date(comment.date).toLocaleDateString('uk-UA')}</span>
+                    </div>
+                    <p>${comment.text}</p>
+                `;
+                commentsList.appendChild(commentElement);
+            });
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('gamehub_currentUser');
+            updateAuthUI();
+            if (gamePage.style.display !== 'none') {
+                updateRatingUI();
+            }
+        }
+
+        // Обробники подій
+        document.querySelectorAll('.close-modal').forEach(btn => {
+            btn.addEventListener('click', () => {
+                hideModal(loginModal);
+                hideModal(registerModal);
+            });
+        });
+
+        document.getElementById('show-register').addEventListener('click', (e) => {
+            e.preventDefault();
+            hideModal(loginModal);
+            showModal(registerModal);
+        });
+
+        document.getElementById('show-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            hideModal(registerModal);
+            showModal(loginModal);
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('gamehub_currentUser', JSON.stringify(currentUser));
+                updateAuthUI();
+                hideModal(loginModal);
+                loginForm.reset();
+                
+                if (gamePage.style.display !== 'none') {
+                    updateRatingUI();
+                }
+                
+                alert(`Вітаємо, ${user.name}! Ви успішно увійшли.`);
+            } else {
+                alert('Невірний email або пароль. Спробуйте ще раз.');
+            }
+        });
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+            
+            if (password !== confirm) {
+                alert('Паролі не співпадають!');
+                return;
+            }
+            
+            if (users.find(u => u.email === email)) {
+                alert('Користувач з таким email вже існує!');
+                return;
+            }
+            
+            const newUser = {
+                id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                name,
+                email,
+                password
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('gamehub_users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('gamehub_currentUser', JSON.stringify(currentUser));
+            updateAuthUI();
+            hideModal(registerModal);
+            registerForm.reset();
+            
+            alert(`Вітаємо, ${name}! Реєстрація пройшла успішно.`);
+        });
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderGames(btn.getAttribute('data-category'));
+            });
+        });
+
+        backToGamesBtn.addEventListener('click', () => {
+            gamePage.style.display = 'none';
+            homePage.style.display = 'block';
+            window.scrollTo(0, 0);
+        });
+
+        playGameBtn.addEventListener('click', () => {
+            if (currentGame) {
+                window.open(currentGame.url, '_blank');
+            }
+        });
+
+        ratingButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!currentUser) {
+                    alert('Будь ласка, увійдіть, щоб оцінити гру.');
+                    showModal(loginModal);
+                    return;
+                }
+                
+                const ratingValue = parseInt(btn.getAttribute('data-rating'));
+                
+                // Перевіряємо, чи користувач вже оцінював цю гру
+                const existingRatingIndex = ratings.findIndex(r => 
+                    r.gameId === currentGame.id && r.userId === currentUser.id
+                );
+                
+                if (existingRatingIndex !== -1) {
+                    // Оновлюємо існуючу оцінку
+                    ratings[existingRatingIndex].rating = ratingValue;
+                } else {
+                    // Додаємо нову оцінку
+                    ratings.push({
+                        id: ratings.length > 0 ? Math.max(...ratings.map(r => r.id)) + 1 : 1,
+                        gameId: currentGame.id,
+                        userId: currentUser.id,
+                        rating: ratingValue
+                    });
+                }
+                
+                localStorage.setItem('gamehub_ratings', JSON.stringify(ratings));
+                
+                // Перераховуємо середній рейтинг гри
+                const gameRatings = ratings.filter(r => r.gameId === currentGame.id);
+                const totalRating = gameRatings.reduce((sum, r) => sum + r.rating, 0);
+                currentGame.rating = (totalRating / gameRatings.length).toFixed(1);
+                currentGame.votes = gameRatings.length;
+                
+                // Оновлюємо гру в масиві і localStorage
+                const gameIndex = games.findIndex(g => g.id === currentGame.id);
+                if (gameIndex !== -1) {
+                    games[gameIndex] = currentGame;
+                    localStorage.setItem('gamehub_games', JSON.stringify(games));
+                }
+                
+                // Оновлюємо UI
+                document.getElementById('game-page-rating').textContent = `★ ${currentGame.rating}`;
+                document.getElementById('game-page-votes').textContent = currentGame.votes;
+                updateRatingUI();
+            });
+        });
+
+        commentForm.addEventListener('click', () => {
+            if (!currentUser) {
+                alert('Будь ласка, увійдіть, щоб залишити коментар.');
+                showModal(loginModal);
+                return;
+            }
+            
+            const text = commentText.value.trim();
+            
+            if (!text) {
+                alert('Будь ласка, введіть текст коментаря.');
+                return;
+            }
+            
+            // Додаємо новий коментар
+            comments.push({
+                id: comments.length > 0 ? Math.max(...comments.map(c => c.id)) + 1 : 1,
+                gameId: currentGame.id,
+                userId: currentUser.id,
+                text: text,
+                date: new Date().toISOString()
+            });
+            
+            localStorage.setItem('gamehub_comments', JSON.stringify(comments));
+            
+            // Очищаємо поле вводу та оновлюємо коментарі
+            commentText.value = '';
+            updateCommentsUI();
+        });
+
+        gameSubmissionForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!currentUser) {
+                alert('Будь ласка, увійдіть, щоб подати гру.');
+                showModal(loginModal);
+                return;
+            }
+            
+            const newGame = {
+                id: games.length > 0 ? Math.max(...games.map(g => g.id)) + 1 : 1,
+                title: document.getElementById('game-title').value,
+                description: document.getElementById('game-description').value,
+                fullDescription: document.getElementById('game-description').value + ' (Повний опис буде додано після перевірки)',
+                category: document.getElementById('game-category').value,
+                image: document.getElementById('game-image').value || 'https://via.placeholder.com/400x300/636e72/ffffff?text=Game+Image',
+                url: document.getElementById('game-url').value,
+                developer: document.getElementById('developer-name').value,
+                rating: 0,
+                votes: 0
+            };
+            
+            games.push(newGame);
+            localStorage.setItem('gamehub_games', JSON.stringify(games));
+            
+            gameSubmissionForm.reset();
+            alert('Дякуємо за подання гри! Ми розглянемо вашу заявку найближчим часом.');
+        });
+
+        // Ініціалізація при завантаженні сторінки
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthUI();
+            renderGames();
+            
+            // Закриття модальних вікон при кліку поза ними
+            window.addEventListener('click', (e) => {
+                if (e.target === loginModal) hideModal(loginModal);
+                if (e.target === registerModal) hideModal(registerModal);
+            });
+        });
+    </script>
+</body>
+</html>
